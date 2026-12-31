@@ -1,0 +1,19 @@
+{
+  "presets": {
+    "core": ["service-a", "service-b"]
+  },
+  "services": {
+    "service-a": {
+      "module": "app-service-a",
+      "envKey": "PORT_SERVICE_A",
+      "origPort": 8080,
+      "offset": 80
+    },
+    "service-b": {
+      "module": "app-service-b",
+      "envKey": "PORT_SERVICE_B",
+      "origPort": 8081,
+      "offset": 81
+    }
+  }
+}

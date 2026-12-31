@@ -1,0 +1,10 @@
+{
+  "hostIp": "192.0.2.10",
+  "defaultTarget": "127.0.0.1",
+  "caddyExe": "C:\\Tools\\caddy\\caddy.exe",
+  "composeFile": "config/docker-compose.local.yml",
+  "defaultFrontDir": "C:\\Projects\\frontend-dist",
+  "exportRootDir": "C:\\Data\\lanes",
+  "defaultNacos": "host.docker.internal:8848",
+  "defaultProfile": "test"
+}

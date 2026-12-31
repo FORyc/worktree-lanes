@@ -1,0 +1,50 @@
+# Example Compose template for worktree-lanes.
+# Copy to config/docker-compose.local.yml (gitignored) and customize for your project.
+
+x-java-service: &java-service
+  image: ${JAVA_IMAGE:-eclipse-temurin:8-jre}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  environment: &java-env
+    TZ: Asia/Shanghai
+    LANE_NAME: ${LANE_NAME}
+    SPRING_PROFILES_ACTIVE: ${SPRING_PROFILE:-test}
+    ENABLE_JOBS: ${ENABLE_JOBS:-false}
+    JAVA_OPTS: ${JAVA_OPTS:--Xms256m -Xmx768m}
+    APP_VERSION: ${APP_VERSION:-}
+  volumes:
+    - "${WORKTREE_PATH}:/worktree:ro"
+    - "${FRONT_DIST_DIR}:/static-front:ro"
+    - "${EXPORT_ROOT_DIR}/${LANE_NAME}:/data/export"
+    - "../docker/entrypoint-java.sh:/usr/local/bin/entrypoint-java.sh:ro"
+  entrypoint: ["sh", "/usr/local/bin/entrypoint-java.sh"]
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "3"
+  networks:
+    - lane-net
+
+services:
+  service-a:
+    <<: *java-service
+    profiles: ["service-a", "core", "all"]
+    environment:
+      <<: *java-env
+      MODULE_DIR: app-service-a
+    ports:
+      - "127.0.0.1:${PORT_SERVICE_A}:8080"
+
+  service-b:
+    <<: *java-service
+    profiles: ["service-b", "core", "all"]
+    environment:
+      <<: *java-env
+      MODULE_DIR: app-service-b
+    ports:
+      - "127.0.0.1:${PORT_SERVICE_B}:8081"
+
+networks:
+  lane-net:
+    driver: bridge

@@ -1,0 +1,7 @@
+# Client IP -> Lane routing table
+# Format: <client_ip>=<lane_name>  # optional note
+# Any IP not listed falls back to defaultTarget (local IDEA on 127.0.0.1)
+#
+# Examples:
+# 192.0.2.101=lane1  # Alice
+# 192.0.2.102=lane2  # Bob

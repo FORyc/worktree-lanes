@@ -1,0 +1,13 @@
+# Machine-local & project-specific runtime configs (never commit!)
+config/local.json
+config/services.json
+config/ip-routes.txt
+config/docker-compose.local.yml
+config/Dockerfile.*
+config/*.local.*
+
+# Generated runtime state & logs
+state/
+runtime/
+*.log
+.env.*
